@@ -1,0 +1,337 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --rojo: #ED4866;
+    --blanco: #fff;
+    --negro: #5c5a5a;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: var(--blanco);
+    color: var(--negro);
+    line-height: 1.6;
+}
+
+.ancho {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 15px;
+}
+
+.titulo-portafolio,
+.titulo-seccion {
+    text-align: center;
+}
+
+.titulo-portafolio h5,
+.titulo-seccion h5 {
+    color: var(--rojo);
+    font-weight: 100;
+}
+
+.titulo-portafolio h2,
+.titulo-seccion h2 {
+    font-weight: 100;
+}
+
+.titulo-portafolio hr,
+.titulo-seccion hr {
+    width: 120px;
+    height: 2px;
+    background-color: var(--rojo);
+    border: none;
+    margin: 10px auto 0;
+}
+
+/* PORTAFOLIO */
+.galeria-portafolio {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1140px;
+    padding: 10px 15px 40px;
+}
+
+.fila {
+    display: flex;
+    gap: 24px;
+}
+
+.tarjeta-portafolio {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 300px;
+    overflow: hidden;
+    background: #f3f3f3;
+    border-radius: 4px;
+    position: relative;
+}
+
+/* Anchos por fila */
+.fila.tres-columnas .tarjeta-portafolio {
+    flex: 0 0 calc(33.333% - 16px);
+}
+
+.fila.dos-columnas .ancho-40 {
+    flex: 0 0 calc(40% - 12px);
+}
+
+.fila.dos-columnas .ancho-60 {
+    flex: 0 0 calc(60% - 12px);
+}
+
+.tarjeta-portafolio img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .3s ease;
+}
+
+.tarjeta-portafolio:hover img {
+    transform: scale(1.03);
+}
+
+.tarjeta-portafolio .capa {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.86);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+.tarjeta-portafolio:hover .capa {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* EQUIPO */
+.rejilla-equipo {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.tarjeta-equipo {
+    flex: 1 1 calc(25% - 18px);
+    background: #f6f6f6;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.tarjeta-equipo .foto {
+    height: 280px;
+    overflow: hidden;
+}
+
+.tarjeta-equipo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: top center;
+    filter: grayscale(100%);
+    transition: filter .35s ease, transform .35s ease;
+}
+
+.tarjeta-equipo:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.02);
+}
+
+.info-equipo {
+    padding: 16px;
+    text-align: center;
+}
+
+.info-equipo h4 {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.info-equipo p {
+    color: #8a8a8a;
+    font-size: 14px;
+}
+
+.redes {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.redes a {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #777;
+    text-decoration: none;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    transition: all .25s ease;
+}
+
+.redes a:hover {
+    background: var(--rojo);
+    color: #fff;
+    border-color: var(--rojo);
+}
+
+/* PRECIOS */
+.rejilla-precios {
+    display: flex;
+    gap: 24px;
+    justify-content: space-between;
+}
+
+.tarjeta-precio {
+    flex: 1 1 calc(33.333% - 16px);
+    background: var(--blanco);
+    border-radius: 6px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+    padding: 28px 24px;
+    text-align: center;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.tarjeta-precio.destacado {
+    transform: scale(1.02);
+}
+
+.tarjeta-precio:hover {
+    transform: scale(1.03);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.10);
+}
+
+.tarjeta-precio header h3 {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.precio {
+    margin: 6px 0 16px;
+}
+
+.precio .monto {
+    font-size: 48px;
+    font-weight: 700;
+    margin-right: 4px;
+}
+
+.precio .moneda {
+    color: #777;
+    margin-left: 2px;
+}
+
+.precio .por {
+    color: var(--rojo);
+    font-size: 12px;
+    margin-left: 6px;
+}
+
+.caracteristicas {
+    list-style: none;
+    text-align: left;
+    margin: 0 auto 18px;
+    max-width: 220px;
+}
+
+.caracteristicas li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.boton {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 2px solid #111;
+    text-decoration: none;
+    color: #111;
+    font-weight: 600;
+}
+
+.boton:hover {
+    background: #111;
+    color: #fff;
+}
+
+/* BLOG */
+.rejilla-blog {
+    display: flex;
+    gap: 24px;
+}
+
+.tarjeta-entrada {
+    flex: 1 1 calc(33.333% - 16px);
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+}
+
+.tarjeta-entrada .miniatura {
+    height: 190px;
+    overflow: hidden;
+}
+
+.tarjeta-entrada img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+    display: block;
+}
+
+.tarjeta-entrada:hover img {
+    transform: scale(1.05);
+}
+
+.cuerpo-entrada {
+    padding: 18px;
+}
+
+.cuerpo-entrada .categoria {
+    color: var(--rojo);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+}
+
+.cuerpo-entrada h4 {
+    margin: 6px 0;
+    font-weight: 600;
+}
+
+.cuerpo-entrada .datos {
+    color: #8a8a8a;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.cuerpo-entrada p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.leer-mas {
+    color: #111;
+    text-decoration: none;
+    font-weight: 600;
+}
